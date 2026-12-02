@@ -20,7 +20,6 @@ const C = {
 
 const instagramUrl = "https://www.instagram.com/parentegoaltending?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw==";
 const instagramDmUrl = "https://ig.me/m/parentegoaltending";
-const campPostUrl = "https://www.instagram.com/p/DYqrdsTjWvZ/";
 const emailAddress = "parentegoaltending@gmail.com";
 const businessName = "Parente Goaltending";
 
@@ -57,23 +56,17 @@ const programs = [
 ];
 
 const camp = {
-  title: "Weekend Summer Camp",
-  eyebrow: "Parente Goaltending Camp",
-  dates: "August 28 – August 30, 2026",
+  title: "Christmas Clinic",
+  eyebrow: "Parente Goaltending",
+  dates: "December 27, 2026",
   location: "Emery Village Training Rinks",
   address: "5601 Steeles Ave W Unit 12, North York, ON M9L 1S7",
   locationUrl: "https://www.google.com/maps/search/?api=1&query=5601%20Steeles%20Ave%20W%20Unit%2012%2C%20North%20York%2C%20ON%20M9L%201S7",
-  price: "$525 + HST",
-  capacity: "Only 6 goalies maximum",
-  ratio: "2:1 goalie-to-coach ratio",
-  ageLevel: "Any age & level",
-  jersey: "Every attendee gets a jersey",
+  capacity: "Very limited spots",
   schedule: [
-    ["Friday", "Aug 28", ["6:15 – 8:15 PM on ice"]],
-    ["Saturday", "Aug 29", ["10:15 AM – 12:15 PM on ice", "1:30 – 2:30 PM dryland"]],
-    ["Sunday", "Aug 30", ["10:15 AM – 12:15 PM on ice", "1:30 – 2:30 PM dryland"]],
+    ["Sunday", "Dec 27", ["10:15 AM – 12:15 PM"]],
   ],
-  details: ["2 hours on ice per day", "1 hour dryland Saturday & Sunday", "Elite goalie development", "Skill, technique, and confidence"],
+  details: ["2-hour clinic"],
 };
 
 
@@ -457,7 +450,7 @@ function Camps() {
         <div className="accent-bar" />
         <div className="ub" style={{ fontSize: 10, letterSpacing: ".24em", textTransform: "uppercase", color: C.mid, fontWeight: 700 }}>Camps</div>
         <h2 className="ub camps-title">
-          Weekend <span style={{ color: C.red }}>Summer Camp</span>
+          Christmas <span style={{ color: C.red }}>Clinic</span>
         </h2>
       </div>
 
@@ -469,7 +462,7 @@ function Camps() {
             <div style={{ position: "relative", height: "100%", display: "flex", flexDirection: "column", justifyContent: "space-between" }}>
               <div className="camp-poster-top">
                 <div style={{ width: 76, height: 76, background: "#fff" }}><LogoMark sizes="76px" /></div>
-                <div className="ub" style={{ border: "1px solid rgba(255,255,255,.16)", padding: "10px 14px", fontSize: 10, letterSpacing: ".18em", color: C.gold, textTransform: "uppercase" }}>{camp.price}</div>
+                <div className="ub" style={{ border: "1px solid rgba(255,255,255,.16)", padding: "10px 14px", fontSize: 10, letterSpacing: ".18em", color: C.gold, textTransform: "uppercase" }}>{camp.capacity}</div>
               </div>
 
               <div>
@@ -486,13 +479,13 @@ function Camps() {
           <div className="camp-information">
             <div>
               <p className="camps-copy">
-                A focused Parente Goaltending weekend camp built for goalies who want high-quality reps, detailed feedback, and a competitive training environment.
+                Join Parente Goaltending for our Christmas Clinic at Emery Village Training Rinks. Very limited spots — message us on Instagram to register.
               </p>
 
               <div className="mobile-1 camp-meta">
                 <div style={{ border: `1px solid ${C.border}`, padding: 18, background: C.soft }}>
-                  <div className="ub" style={{ fontSize: 10, letterSpacing: ".16em", textTransform: "uppercase", color: C.red, marginBottom: 8 }}>Price</div>
-                  <div style={{ fontSize: 20, fontWeight: 900, color: C.ink }}>{camp.price}</div>
+                  <div className="ub" style={{ fontSize: 10, letterSpacing: ".16em", textTransform: "uppercase", color: C.red, marginBottom: 8 }}>Time</div>
+                  <div style={{ fontSize: 20, fontWeight: 900, color: C.ink }}>10:15 AM – 12:15 PM</div>
                 </div>
 
                 <a href={camp.locationUrl} target="_blank" rel="noreferrer" style={{ border: `1px solid ${C.border}`, padding: 18, background: C.soft, textDecoration: "none" }}>
@@ -503,7 +496,7 @@ function Camps() {
               </div>
 
               <div className="camp-features">
-                {[camp.capacity, camp.ratio, camp.ageLevel, camp.jersey].map(item => (
+                {[camp.capacity].map(item => (
                   <div key={item} style={{ border: `1px solid ${C.border}`, padding: 18, background: C.soft, display: "flex", gap: 10, alignItems: "flex-start" }}>
                     <CheckSvg />
                     <span style={{ fontSize: 13, lineHeight: 1.5, color: C.ink, fontWeight: 700 }}>{item}</span>
@@ -532,7 +525,7 @@ function Camps() {
             </div>
 
             <div style={{ marginTop: 34, display: "flex", gap: 12, flexWrap: "wrap" }}>
-              <a href={campPostUrl} target="_blank" rel="noreferrer" className="cta-primary"><span>View Camp Post</span><IGSvg size={14} /></a>
+              <a href={instagramDmUrl} target="_blank" rel="noopener noreferrer" className="cta-primary"><span>DM to Register</span><IGSvg size={14} /></a>
               <a href="#contact" onClick={(e) => handleInternalNav(e, "#contact")} className="cta-outline">Request Info</a>
             </div>
           </div>
@@ -631,6 +624,12 @@ function Contact() {
           <p className="contact-copy">
             Training is available by appointment. Send a message with the goalie's age, level, and goals — we'll be in touch.
           </p>
+
+          <div style={{ marginTop: 24, marginBottom: 24, border: `1px solid ${C.border}`, borderLeft: `3px solid ${C.red}`, padding: 20, background: C.soft }}>
+            <h3 className="ub" style={{ fontSize: 13, color: C.ink, marginBottom: 14 }}>Payment &amp; Cancellation Policy</h3>
+            <p style={{ fontSize: 14, lineHeight: 1.65, color: C.charcoal, marginBottom: 12 }}><strong>Advance Payment:</strong> Payment is required prior to your scheduled training session to secure your spot.</p>
+            <p style={{ fontSize: 14, lineHeight: 1.65, color: C.charcoal, margin: 0 }}><strong>24-Hour Cancellation Policy:</strong> Cancellations made less than 24 hours before the scheduled session will be charged the full session fee.</p>
+          </div>
 
           <div className="contact-actions">
             <a
